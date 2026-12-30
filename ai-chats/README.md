@@ -6,7 +6,7 @@ These are the AI conversations behind this project, in their original order and 
 | --- | --- | --- |
 | [Project chat](01-project-chat.md) | Claude | Not available, because Claude projects can't be shared |
 | [Build thread](02-build-thread.md) | Claude | Not available, because Claude projects can't be shared |
-| [Project guidance](03-chatgpt-project-guidance.md) | ChatGPT | |
+| [Project guidance](03-chatgpt-project-guidance.md) | ChatGPT |https://chatgpt.com/c/6b355271-4cb8-83ee-ab73-3f69b9afb1f4 |
 
 The first request appears in both Claude files. Many later requests were sent in the project chat and answered in the build thread.
 

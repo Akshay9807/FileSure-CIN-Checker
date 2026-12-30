@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Both fonts are bundled with the app, so no request goes to another website. */
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Side-by-side panels need both width and height. Anything smaller is one scrolling page. */
+@custom-variant wide (@media (width >= 900px) and (height >= 560px));
+@custom-variant touch (@media (width < 900px) or (pointer: coarse));
+@custom-variant narrow (@media (width < 900px));
+@custom-variant short (@media (height < 480px));
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #ffffff;
+  --bar: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #4338ca;
+  --red: #b91c1c;
+  --amber: #92400e;
+  --green: #046c4e;
+  /* Three strengths: lines inside a panel, panel outlines, and controls. */
+  --line: #b6c2d2;
+  --frame: #7f8da3;
+  --edge: #64748b;
+  --selected: #e0e7ff;
+  --focus: #4338ca;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --panel: #111111;
+  --bar: #1c1c1c;
+  --text: #ededed;
+  --muted: #b0b0b0;
+  --accent: #a5b4fc;
+  --red: #fca5a5;
+  --amber: #fcd34d;
+  --green: #6ee7b7;
+  --line: #565656;
+  --frame: #7d7d7d;
+  --edge: #949494;
+  --selected: #2a2a52;
+  --focus: #c7d2fe;
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-bar: var(--bar);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+  --color-line: var(--line);
+  --color-frame: var(--frame);
+  --color-edge: var(--edge);
+  --color-selected: var(--selected);
+  --color-action: #4f46e5;
+  --color-action-hover: #4338ca;
+}
+
+@layer base {
+  html {
+    /* Keeps a focused control clear of the bottom bar, which stays in view on phones. */
+    scroll-padding-bottom: 80px;
+  }
+  body {
+    background: var(--page);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  textarea:focus-visible,
+  [role="tabpanel"]:focus-visible {
+    outline-offset: -2px;
+  }
+}

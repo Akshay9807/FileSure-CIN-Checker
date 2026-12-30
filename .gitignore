@@ -1,0 +1,36 @@
+# Installed packages and caches
+node_modules
+.vite
+*.tsbuildinfo
+__pycache__
+*.pyc
+
+# Build and test output
+dist
+coverage
+*.log
+
+# Local settings and secrets
+.env*
+*.local
+*.pem
+*.key
+.vercel
+
+# Editors and operating systems
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+*.sw?
+*.tmp
+*.bak
+
+# Archives, and bulk registry records, which stay outside the repository
+*.zip
+*.jsonl
+*.csv
+
+# The assignment brief, kept only on this computer
+assignment.txt
